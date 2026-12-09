@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connessione a Trackting",
+        "description": "Inserisci le credenziali del tuo account Trackting (le stesse utilizzate nell'app iOS).",
+        "data": {
+          "username": "Email / Username",
+          "password": "Password",
+          "scan_interval": "Intervallo di aggiornamento (secondi)",
+          "base_url": "URL server backend (avanzato)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi ai server Trackting.",
+      "invalid_auth": "Credenziali (email o password) non valide.",
+      "unknown": "Si è verificato un errore imprevisto."
+    },
+    "abort": {
+      "already_configured": "Questo account Trackting è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Trackting",
+        "description": "Modifica l'intervallo di aggiornamento o l'URL del server backend.",
+        "data": {
+          "scan_interval": "Intervallo di aggiornamento (secondi)",
+          "base_url": "URL server backend"
+        }
+      }
+    }
+  }
+}
