@@ -1,132 +1,135 @@
 # Trackting GPS Integration for Home Assistant
 
+🇬🇧 **English** | [🇮🇹 Italiano](README.it.md)
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/default)
 [![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/gianlucasaroni/ha-trackting/releases)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.12%2B-brightgreen.svg)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Integrazione personalizzata (Custom Integration) compatibile con **HACS** per collegare i dispositivi di localizzazione e antifurto GPS **Trackting** (*Trackting SMART / SAV3*, *Trackting BIKE*, *Trackting EVO*, *ONE*) direttamente a **Home Assistant**.
+Custom **HACS-compatible** integration for connecting **Trackting** GPS anti-theft trackers (*Trackting SMART / SAV3*, *Trackting BIKE*, *Trackting EVO*, *ONE*) directly to **Home Assistant**.
 
 > [!NOTE]
-> **Disclaimer:** Questo è un progetto indipendente e non ufficiale sviluppato esclusivamente per l'interoperabilità personale con Home Assistant. Non è affiliato, sponsorizzato o approvato da Trackting s.r.l.
+> **Disclaimer:** This is an independent, unofficial community integration built strictly for personal Home Assistant interoperability. It is not affiliated with, sponsored by, or endorsed by Trackting s.r.l.
 
 ---
 
-## 🌟 Funzionalità Principali
+## 🌟 Key Features
 
-* **📍 Device Tracker GPS Nativo (`device_tracker.<veicolo>_posizione`)**:
-  * Recupero automatico dell'**ultima posizione GPS nota** (con supporto sia per telemetria in chiaro sia cifrata) direttamente sulla mappa di Home Assistant.
-  * Riconoscimento automatico delle **Zone** di Home Assistant (*Casa*, *Lavoro*, *Garage*, ecc.).
-  * Attributi completi: `latitude`, `longitude`, `speed`, `heading`, `last_telemetry_at` (timestamp UTC del fix GPS), `last_seen`, `last_event_type`, `online`, `targa`, `is_armed`, `is_alarm`, `is_moving`, `segnale_gsm`, `chiamate_rimanenti`, `batteria_tag_bassa`, `firmwareVersion`, `hwVersion`.
-* **📊 Sensori Dedicati**:
-  * `sensor.<veicolo>_batteria`: percentuale batteria del tracker (`device_class: battery`).
-  * `sensor.<veicolo>_ultimo_rilevamento`: timestamp UTC timezone-aware dell'ultimo messaggio ricevuto (`device_class: timestamp`).
-  * `sensor.<veicolo>_velocita`: velocità rilevata in `km/h` (`device_class: speed`).
-  * `sensor.<veicolo>_segnale_gsm`: qualità segnale cellulare eSIM (scala `0–31`).
-  * `sensor.<veicolo>_chiamate_antifurto_rimanenti`: numero di chiamate vocali di emergenza residue.
-* **🚨 Sensori Binari**:
-  * `binary_sensor.<veicolo>_allarme_antifurto`: stato allarme furto/movimento sospetto (`device_class: safety`).
-  * `binary_sensor.<veicolo>_protezione_inserita`: stato antifurto armato/disarmato (con fallback su `lucchetto`).
-  * `binary_sensor.<veicolo>_in_movimento`: stato veicolo in marcia (derivato dalla velocità GPS `>= 3 km/h`, `device_class: moving`).
-  * `binary_sensor.<veicolo>_connessione_cloud`: stato attivo/online del dispositivo (`device_class: connectivity`).
-  * `binary_sensor.<veicolo>_batteria_tag_portachiavi_scarica`: avviso batteria scarica del tag Bluetooth (`device_class: battery`).
-* **🎨 Lovelace Card Personalizzata (`trackting-card`)**:
-  * Mappa interattiva Leaflet (tema `dark` o `light`) con marker veicolo, pulsante di ricentraggio e timestamp leggibile del fix GPS (`Fix oggi, HH:MM`, `Fix ieri, HH:MM`, `Fix GG/MM, HH:MM`).
-  * Targa italiana con bande blu UE, badge dinamico di protezione/allarme, banner di emergenza, griglia telemetrica completa, barra info hardware, pulsanti rapidi (*Indicazioni* Google Maps / *Aggiorna*) ed **editor visuale GUI** con rilevamento automatico dei sensori.
-* **⚙️ Configurazione Grafica (Config Flow + Options Flow)**:
-  * Setup completo da interfaccia grafica Home Assistant (nessun YAML obbligatorio).
+* **📍 Native GPS Device Tracker (`device_tracker.<vehicle>_posizione`)**:
+  * Automatically retrieves the **last known GPS position** (supporting both plaintext and encrypted telemetry) directly on the Home Assistant map.
+  * Native **Home Assistant Zone** detection (*Home*, *Work*, *Garage*, etc.).
+  * Rich entity attributes: `latitude`, `longitude`, `speed`, `heading`, `last_telemetry_at` (UTC GPS fix timestamp), `last_seen`, `last_event_type`, `online`, `plate`/`targa`, `is_armed`, `is_alarm`, `is_moving`, `segnale_gsm`, `chiamate_rimanenti`, `batteria_tag_bassa`, `firmwareVersion`, `hwVersion`.
+* **📊 Dedicated Sensors**:
+  * `sensor.<vehicle>_batteria`: tracker battery percentage (`device_class: battery`).
+  * `sensor.<vehicle>_ultimo_rilevamento`: timezone-aware UTC timestamp of the latest message (`device_class: timestamp`).
+  * `sensor.<vehicle>_velocita`: current speed in `km/h` (`device_class: speed`).
+  * `sensor.<vehicle>_segnale_gsm`: eSIM cellular signal quality (`0–31` scale).
+  * `sensor.<vehicle>_chiamate_antifurto_rimanenti`: remaining emergency alarm phone calls.
+* **🚨 Binary Sensors**:
+  * `binary_sensor.<vehicle>_allarme_antifurto`: theft / suspicious movement alarm state (`device_class: safety`).
+  * `binary_sensor.<vehicle>_protezione_inserita`: armed/disarmed anti-theft status (with `lucchetto` fallback).
+  * `binary_sensor.<vehicle>_in_movimento`: moving state derived from GPS speed (`>= 3 km/h`, `device_class: moving`).
+  * `binary_sensor.<vehicle>_connessione_cloud`: cloud active/online status (`device_class: connectivity`).
+  * `binary_sensor.<vehicle>_batteria_tag_portachiavi_scarica`: Bluetooth keyfob tag low-battery warning (`device_class: battery`).
+* **🎨 Custom Lovelace Card (`trackting-card`)**:
+  * Interactive Leaflet map (`dark` or `light` theme) with custom vehicle marker, recenter button, and readable GPS fix timestamp (`Fix oggi, HH:MM`, `Fix ieri, HH:MM`, `Fix GG/MM, HH:MM`).
+  * EU/Italian license plate badge, dynamic protection/alarm pill, animated emergency banner, full telemetry grid, hardware info bar, quick action buttons (*Directions* in Google Maps / *Refresh*), and a built-in **Visual Card Editor** with automatic sensor discovery.
+* **⚙️ UI Configuration (Config Flow & Options Flow)**:
+  * Full setup and polling interval tuning directly from the Home Assistant UI (no YAML required).
 
 ---
 
-## 📦 Struttura del Progetto
+## 📦 Project Structure
 
 ```text
 ha-trackting/
 ├── custom_components/
 │   └── trackting/
-│       ├── __init__.py           # Setup integrazione e registrazione card Lovelace
-│       ├── manifest.json         # Metadati Home Assistant (domain, version, requirements)
-│       ├── const.py              # Costanti di dominio, attributi e default
-│       ├── api.py                # Client HTTP asincrono aiohttp con refresh JWT automatico
-│       ├── gps_crypto.py         # Decodifica locale telemetria GPS cifrata (PBKDF2 + AES-CBC)
-│       ├── normalizer.py         # Normalizzazione payload API e redazione chiavi sensibili
-│       ├── coordinator.py        # DataUpdateCoordinator (polling periodico)
-│       ├── config_flow.py        # Config Flow e Options Flow
-│       ├── device_tracker.py     # Entità device_tracker GPS
-│       ├── sensor.py             # Sensori batteria, velocità, GSM, chiamate, ultimo rilevamento
-│       ├── binary_sensor.py      # Sensori binari allarme, armato, movimento, cloud, tag
-│       ├── strings.json          # Stringhe UI default (EN)
+│       ├── __init__.py           # Integration setup, CONFIG_SCHEMA, Lovelace static path
+│       ├── manifest.json         # Home Assistant manifest (domain, dependencies, version)
+│       ├── const.py              # Domain constants, attributes, defaults
+│       ├── api.py                # Async aiohttp cloud client with automatic JWT refresh
+│       ├── gps_crypto.py         # Local GPS telemetry decoding (PBKDF2 + AES-CBC)
+│       ├── normalizer.py         # API payload normalization & per-device key redaction
+│       ├── coordinator.py        # DataUpdateCoordinator (periodic cloud polling)
+│       ├── config_flow.py        # UI Config Flow & Options Flow
+│       ├── device_tracker.py     # GPS device_tracker entity
+│       ├── sensor.py             # Battery, speed, GSM, calls, and last-seen sensors
+│       ├── binary_sensor.py      # Alarm, armed, moving, connectivity, and keyfob sensors
+│       ├── strings.json          # Default UI strings (EN)
 │       ├── translations/
-│       │   ├── en.json           # Traduzione Inglese
-│       │   └── it.json           # Traduzione Italiano
+│       │   ├── en.json           # English translations
+│       │   └── it.json           # Italian translations
 │       └── frontend/
-│           └── trackting-card.js # Card Lovelace personalizzata (/trackting/trackting-card.js)
+│           └── trackting-card.js # Custom Lovelace card (/trackting/trackting-card.js)
 ├── tests/
-│   ├── test_gps_crypto.py        # Unit test decodifica e validazione coordinate GPS
-│   ├── test_normalization.py     # Unit test normalizzazione API e redazione segreti
-│   └── test_api.py               # Tool diagnostico CLI per verifica credenziali/endpoint
+│   ├── test_gps_crypto.py        # Unit tests for GPS telemetry decoding & validation
+│   ├── test_normalization.py     # Unit tests for API normalization & secret redaction
+│   └── test_api.py               # Standalone CLI diagnostic tool
 ├── .github/
 │   └── workflows/
-│       └── validate.yml          # CI: Hassfest, HACS validation, unit test Python e check JS
-├── CHANGELOG.md                  # Storico versioni
-├── hacs.json                     # Metadati compatibilità HACS
-├── LICENSE                       # Licenza MIT
-└── README.md                     # Documentazione
+│       └── validate.yml          # CI: Hassfest, HACS validation, Python unit tests, JS check
+├── CHANGELOG.md                  # Release changelog
+├── hacs.json                     # HACS metadata
+├── LICENSE                       # MIT License
+├── README.md                     # Documentation (English)
+└── README.it.md                  # Documentation (Italian)
 ```
 
 ---
 
-## 🚀 Installazione
+## 🚀 Installation
 
-### Metodo 1: Tramite HACS (Consigliato)
-1. Apri **HACS** in Home Assistant.
-2. Clicca sui 3 puntini in alto a destra → **Repository personalizzati**.
-3. Inserisci l'URL `https://github.com/gianlucasaroni/ha-trackting`, seleziona **Integrazione** e clicca **Aggiungi**.
-4. Cerca **Trackting GPS** e clicca **Scarica**.
-5. Riavvia Home Assistant.
+### Method 1: HACS (Recommended)
+1. Open **HACS** in Home Assistant.
+2. Click the top-right 3-dot menu → **Custom repositories**.
+3. Add `https://github.com/gianlucasaroni/ha-trackting` with category **Integration**.
+4. Search for **Trackting GPS** and click **Download**.
+5. Restart Home Assistant.
 
-### Metodo 2: Installazione Manuale
-1. Copia la cartella `custom_components/trackting/` all'interno di `/config/custom_components/` del tuo Home Assistant:
+### Method 2: Manual Installation
+1. Copy `custom_components/trackting/` into your Home Assistant configuration folder:
    ```text
    /config/custom_components/trackting/
    ```
-2. Riavvia Home Assistant.
+2. Restart Home Assistant.
 
 ---
 
-## ⚙️ Configurazione
+## ⚙️ Configuration
 
-1. In Home Assistant vai in **Impostazioni → Dispositivi e Servizi**.
-2. Clicca su **Aggiungi Integrazione** e cerca **Trackting GPS**.
-3. Inserisci le credenziali del tuo account Trackting:
-   * **Email / Username**: email del tuo account Trackting.
-   * **Password**: password del tuo account.
-   * **Intervallo di aggiornamento**: polling in secondi (default: `300` s = 5 minuti, minimo `60` s).
-   * **URL server backend** *(opzionale)*: default `https://saapp.azurewebsites.net`.
-4. Conferma: l'integrazione rileva automaticamente tutti i tracker associati all'account.
+1. Go to **Settings → Devices & Services** in Home Assistant.
+2. Click **Add Integration** and search for **Trackting GPS**.
+3. Enter your Trackting account details:
+   * **Email / Username**: your Trackting account email.
+   * **Password**: your Trackting account password.
+   * **Update interval**: polling interval in seconds (default: `300` s = 5 minutes, minimum `60` s).
+   * **Backend server URL** *(optional)*: default `https://saapp.azurewebsites.net`.
+4. Submit to automatically discover all trackers linked to your account.
 
 ---
 
-## 🎨 Lovelace Card Personalizzata (`trackting-card`)
+## 🎨 Custom Lovelace Card (`trackting-card`)
 
-### 1. Registrazione Risorsa Lovelace
-L'integrazione espone automaticamente la card all'indirizzo `/trackting/trackting-card.js`. Per aggiungerla alle risorse della dashboard:
-1. Vai in **Impostazioni → Dashboard → menu 3 puntini → Risorse**.
-2. Aggiungi una risorsa di tipo **Modulo JavaScript**:
+### 1. Register the Lovelace Resource
+The integration automatically serves the card at `/trackting/trackting-card.js`. Register it in your dashboard resources:
+1. Go to **Settings → Dashboards → top-right 3-dot menu → Resources**.
+2. Add a **JavaScript Module** resource:
    * **URL**: `/trackting/trackting-card.js`
 
-### 2. Aggiunta alla Dashboard
+### 2. Add the Card to Your Dashboard
 
-Puoi aggiungerla dall'**Editor Visuale** (selezionando `Trackting GPS Card` dal selettore card) oppure in YAML:
+Add `Trackting GPS Card` from the **Visual Editor** or configure it via YAML:
 
-#### Configurazione Minima (rilevamento automatico sensori)
+#### Minimal Configuration (auto-discovers sibling sensors)
 ```yaml
 type: custom:trackting-card
 entity: device_tracker.sh350_posizione
 vehicle_type: scooter
 ```
 
-#### Configurazione Completa
+#### Full Configuration
 ```yaml
 type: custom:trackting-card
 entity: device_tracker.sh350_posizione
@@ -138,7 +141,7 @@ map_theme: dark             # dark | light
 map_height: 230
 zoom: 16
 
-# Sensori dedicati (opzionali: auto-rilevati se omessi)
+# Dedicated sensors (optional: auto-detected when omitted)
 battery_sensor: sensor.sh350_batteria
 alarm_sensor: binary_sensor.sh350_allarme_antifurto
 armed_sensor: binary_sensor.sh350_protezione_inserita
@@ -147,7 +150,7 @@ gsm_sensor: sensor.sh350_segnale_gsm
 remaining_calls_sensor: sensor.sh350_chiamate_antifurto_rimanenti
 speed_sensor: sensor.sh350_velocita
 
-# Visibilità sezioni
+# Section visibility toggles
 show_map: true
 show_plate: true
 show_status_badge: true
@@ -160,50 +163,50 @@ show_last_seen: true
 show_device_info: true
 show_actions: true
 
-# Entità extra di Home Assistant (opzionale)
+# Extra Home Assistant entities rendered in the telemetry grid (optional)
 extra_entities:
-  - entity: sensor.temperatura_garage
+  - entity: sensor.garage_temperature
     name: Garage
     icon: mdi:thermometer
 ```
 
-### Parametri Card
-| Parametro | Tipo | Default | Descrizione |
+### Card Options
+| Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `type` | string | **Obbligatorio** | `custom:trackting-card` |
-| `entity` | string | **Obbligatorio** | Entità `device_tracker` del veicolo |
-| `title` | string | Nome dispositivo | Titolo mostrato nell'intestazione |
-| `plate` | string | Attributo `targa` | Targa del veicolo |
-| `plate_style` | string | `italian` | `italian` (targa EU/IT) oppure `minimal` |
-| `vehicle_type` | string | `scooter` | `scooter`, `moto`, `car`, `bike`, `van` |
-| `map_theme` | string | `dark` | `dark` oppure `light` |
-| `map_height` | number | `230` | Altezza mappa in pixel |
-| `zoom` | number | `16` | Livello zoom iniziale (`1–19`) |
-| `extra_entities` | list | `[]` | Entità HA aggiuntive da mostrare nella griglia |
-| `show_*` | boolean | `true` | Abilita/disabilita singole sezioni della card |
+| `type` | string | **Required** | `custom:trackting-card` |
+| `entity` | string | **Required** | Vehicle `device_tracker` entity ID |
+| `title` | string | Device name | Card header title |
+| `plate` | string | `targa` attribute | Vehicle license plate |
+| `plate_style` | string | `italian` | `italian` (EU/IT plate) or `minimal` |
+| `vehicle_type` | string | `scooter` | `scooter`, `moto`, `car`, `bike`, or `van` |
+| `map_theme` | string | `dark` | `dark` or `light` map styling |
+| `map_height` | number | `230` | Map container height in pixels |
+| `zoom` | number | `16` | Initial map zoom level (`1–19`) |
+| `extra_entities` | list | `[]` | Additional HA entities to display in the grid |
+| `show_*` | boolean | `true` | Toggle visibility of individual card sections |
 
 ---
 
-## 🛠️ Test Automatici e Diagnostica CLI
+## 🛠️ Unit Tests & CLI Diagnostics
 
-### Esecuzione Unit Test
+### Run Automated Tests
 ```bash
 python3 -m unittest tests/test_gps_crypto.py tests/test_normalization.py -v
 node --check custom_components/trackting/frontend/trackting-card.js
 ```
 
-### Diagnostica CLI (verifica credenziali e posizione)
+### CLI Diagnostic Tool
 ```bash
-python3 tests/test_api.py --email tuo_account@email.com --password tua_password
+python3 tests/test_api.py --email your_account@email.com --password your_password
 ```
 
 ---
 
-## 💡 Esempi di Automazioni
+## 💡 Automation Examples
 
-### 1. Notifica Critica in caso di Allarme Antifurto
+### 1. Critical Notification on Anti-Theft Alarm
 ```yaml
-alias: "Trackting - Allarme Antifurto"
+alias: "Trackting - Anti-Theft Alarm"
 trigger:
   - trigger: state
     entity_id: binary_sensor.sh350_allarme_antifurto
@@ -211,16 +214,16 @@ trigger:
 action:
   - action: notify.notify
     data:
-      title: "🚨 ALLARME TRACKTING!"
-      message: "Rilevato movimento sospetto sul veicolo!"
+      title: "🚨 TRACKTING ALARM!"
+      message: "Suspicious movement detected on your vehicle!"
       data:
         push:
           sound: "critical"
 ```
 
-### 2. Avviso Batteria Bassa
+### 2. Low Battery Alert
 ```yaml
-alias: "Trackting - Batteria Bassa"
+alias: "Trackting - Low Battery"
 trigger:
   - trigger: numeric_state
     entity_id: sensor.sh350_batteria
@@ -229,15 +232,15 @@ action:
   - action: notify.notify
     data:
       title: "Trackting GPS"
-      message: "Batteria del localizzatore sotto il 20%."
+      message: "Tracker battery is below 20%."
 ```
 
 ---
 
-## 🔒 Privacy e Sicurezza
+## 🔒 Privacy & Security
 
-* Tutte le chiamate cloud avvengono esclusivamente tramite **HTTPS** utilizzando il token JWT dell'account configurato dall'utente.
-* Le credenziali sono gestite localmente da Home Assistant tramite `ConfigEntry`.
-* Le chiavi per-dispositivo restituite dall'API vengono utilizzate solo in memoria per decodificare localmente la telemetria GPS e **vengono rimosse dallo stato del coordinator** (non vengono mai esposte negli attributi delle entità né nei log).
-* Nessuna coordinata GPS viene inviata a servizi esterni di reverse geocoding.
-* Le stringhe dinamiche nella card Lovelace vengono sanitizzate prima del rendering DOM.
+* All cloud requests use **HTTPS** with the authenticated user's own JWT session token.
+* Credentials are stored locally by Home Assistant via `ConfigEntry`.
+* Per-device keys returned by the API are used strictly in memory to decode GPS telemetry locally and are **redacted from coordinator state** (never exposed in entity attributes or logs).
+* No GPS coordinates are sent to third-party reverse-geocoding services.
+* Dynamic strings in the Lovelace card are HTML-escaped prior to DOM rendering.

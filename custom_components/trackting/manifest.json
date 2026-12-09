@@ -5,13 +5,13 @@
     "@gianlucasaroni"
   ],
   "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
   "documentation": "https://github.com/gianlucasaroni/ha-trackting",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/gianlucasaroni/ha-trackting/issues",
-  "requirements": [
-    "aiohttp>=3.8.0",
-    "cryptography>=41.0.0"
-  ],
+  "requirements": [],
   "version": "1.1.0"
 }
