@@ -7,7 +7,7 @@
 [🇬🇧 English](README.md) | 🇮🇹 **Italiano**
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/default)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/gianlucasaroni/ha-trackting/releases)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/gianlucasaroni/ha-trackting/releases)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.12%2B-brightgreen.svg)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 

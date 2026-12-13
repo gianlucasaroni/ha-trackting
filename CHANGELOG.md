@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-13
+
+### Added
+- Local Home Assistant brand icons (`custom_components/trackting/brand/icon.png` and `icon@2x.png`) for native UI rendering.
+- Bilingual documentation (`README.md` in English, `README.it.md` in Italian) with language switcher and logo header.
+- GitHub repository templates (`bug_report.yml`, `SECURITY.md`, `dependabot.yml`) and Hassfest-compliant `manifest.json` / `CONFIG_SCHEMA`.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added
