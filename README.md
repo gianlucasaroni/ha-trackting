@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/trackting/brand/icon@2x.png" alt="Trackting GPS Integration Logo" width="128" />
+</p>
+
 # Trackting GPS Integration for Home Assistant
 
 🇬🇧 **English** | [🇮🇹 Italiano](README.it.md)
@@ -47,6 +51,7 @@ ha-trackting/
 ├── custom_components/
 │   └── trackting/
 │       ├── __init__.py           # Integration setup, CONFIG_SCHEMA, Lovelace static path
+│       ├── brand/                # Local Home Assistant brand assets (icon.png, icon@2x.png)
 │       ├── manifest.json         # Home Assistant manifest (domain, dependencies, version)
 │       ├── const.py              # Domain constants, attributes, defaults
 │       ├── api.py                # Async aiohttp cloud client with automatic JWT refresh
