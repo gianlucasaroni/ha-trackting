@@ -5,7 +5,9 @@
  * Version: 1.0.0
  */
 
-const CARD_VERSION = "1.1.0";
+const CARD_VERSION = "1.2.1";
+const LEAFLET_CSS_URL = "/trackting/leaflet/leaflet.css";
+const LEAFLET_JS_URL = "/trackting/leaflet/leaflet.js";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -42,7 +44,7 @@ function loadLeafletGlobal() {
       const link = document.createElement("link");
       link.id = "leaflet-css";
       link.rel = "stylesheet";
-      link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      link.href = LEAFLET_CSS_URL;
       document.head.appendChild(link);
     }
 
@@ -59,7 +61,7 @@ function loadLeafletGlobal() {
 
     const script = document.createElement("script");
     script.id = "leaflet-js";
-    script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    script.src = LEAFLET_JS_URL;
     script.onload = () => resolve(window.L);
     script.onerror = (err) => reject(err);
     document.head.appendChild(script);
@@ -231,7 +233,7 @@ class TracktingCard extends HTMLElement {
       this._leafletLoaded = true;
       this._initMap();
     } catch (err) {
-      console.warn("TracktingCard: Errore caricamento Leaflet CDN:", err);
+      console.warn("TracktingCard: Errore caricamento Leaflet locale:", err);
     }
   }
 
@@ -316,7 +318,7 @@ class TracktingCard extends HTMLElement {
     const mapHeight = parseInt(this._config.map_height, 10) || 230;
 
     this.shadowRoot.innerHTML = `
-      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+      <link rel="stylesheet" href="${LEAFLET_CSS_URL}" />
       <style>
         /* Essential Leaflet rules inside Shadow DOM to avoid tile drift */
         .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow,
@@ -890,10 +892,10 @@ class TracktingCard extends HTMLElement {
         <div class="card-header">
           <div class="header-left">
             <div id="vehicle-avatar" class="vehicle-avatar">
-              <ha-icon icon="${icon}"></ha-icon>
+              <ha-icon icon="${escapeHtml(icon)}"></ha-icon>
             </div>
             <div class="vehicle-titles">
-              <h2 id="vehicle-title" class="vehicle-title">${this._config.title || "Trackting GPS"}</h2>
+              <h2 id="vehicle-title" class="vehicle-title">${escapeHtml(this._config.title || "Trackting GPS")}</h2>
               
               <!-- License plate container -->
               <div id="plate-slot">
@@ -1018,7 +1020,7 @@ class TracktingCard extends HTMLElement {
         <!-- Device Meta Bar (Hardware / Firmware / IMEI) -->
         ${this._config.show_device_info !== false ? `
           <div class="device-meta-bar">
-            <div class="meta-pill">ID: <strong id="meta-devid">${this._config.device_id || extractTracktingDeviceId(this._config.entity, {}) || '--'}</strong></div>
+            <div class="meta-pill">ID: <strong id="meta-devid">${escapeHtml(this._config.device_id || extractTracktingDeviceId(this._config.entity, {}) || '--')}</strong></div>
             <div class="meta-pill">Modello: <strong id="meta-model">SAV3</strong></div>
             <div class="meta-pill">Firmware: <strong id="meta-fw">v1.1.5</strong></div>
             <div class="meta-pill">eSIM: <strong id="meta-esim">Attiva</strong></div>
@@ -1576,11 +1578,13 @@ class TracktingCardEditor extends HTMLElement {
           const badge = isTrackting ? " [Trackting]" : "";
           const selected = currentVal === id ? "selected" : "";
           if (selected) hasCurrentInList = true;
-          optionsHtml += `<option value="${id}" ${selected}>${fn} (${id})${badge}</option>`;
+          const safeId = escapeHtml(id);
+          optionsHtml += `<option value="${safeId}" ${selected}>${escapeHtml(fn)} (${safeId})${badge}</option>`;
         }
 
         if (currentVal && !hasCurrentInList) {
-          optionsHtml += `<option value="${currentVal}" selected>${currentVal} (Personalizzato)</option>`;
+          const safeCurrent = escapeHtml(currentVal);
+          optionsHtml += `<option value="${safeCurrent}" selected>${safeCurrent} (Personalizzato)</option>`;
         }
 
         select.innerHTML = optionsHtml;
@@ -1610,7 +1614,9 @@ class TracktingCardEditor extends HTMLElement {
       const filtered = all.filter(filterFn);
       listEl.innerHTML = filtered.map(id => {
         const fn = states[id]?.attributes?.friendly_name;
-        return `<option value="${id}">${fn ? `${fn} (${id})` : id}</option>`;
+        const safeId = escapeHtml(id);
+        const safeLabel = fn ? `${escapeHtml(fn)} (${safeId})` : safeId;
+        return `<option value="${safeId}">${safeLabel}</option>`;
       }).join("");
     };
 
@@ -1949,14 +1955,14 @@ class TracktingCardEditor extends HTMLElement {
           <label for="entity_select">Seleziona Tracker GPS *</label>
           <div style="display: flex; gap: 8px;">
             <select id="entity_select" style="flex: 1;">
-              <option value="${cfg.entity || ''}">${cfg.entity || '-- Seleziona un veicolo --'}</option>
+              <option value="${escapeHtml(cfg.entity || '')}">${escapeHtml(cfg.entity || '-- Seleziona un veicolo --')}</option>
             </select>
             <button id="btn-autofill" class="btn-autofill" type="button" title="Rileva e precompila automaticamente">
               <ha-icon icon="mdi:auto-fix"></ha-icon>
               <span>Auto-Compila</span>
             </button>
           </div>
-          <input type="text" id="entity" value="${cfg.entity || ''}" style="margin-top: 4px;" placeholder="device_tracker.trackting_tracker" />
+          <input type="text" id="entity" value="${escapeHtml(cfg.entity || '')}" style="margin-top: 4px;" placeholder="device_tracker.trackting_tracker" />
           <span class="help-text">Seleziona il tracker: ID hardware, titolo, targa e sensori vengono precompilati in automatico.</span>
         </div>
 
@@ -1967,18 +1973,18 @@ class TracktingCardEditor extends HTMLElement {
 
         <div class="field-row">
           <label for="device_id">ID Dispositivo (Hardware ID)</label>
-          <input type="text" id="device_id" value="${cfg.device_id || ''}" placeholder="es. 70AA11BB22CC" />
+          <input type="text" id="device_id" value="${escapeHtml(cfg.device_id || '')}" placeholder="es. 70AA11BB22CC" />
           <span class="help-text">Codice identificativo univoco del tracker (rilevato automaticamente).</span>
         </div>
 
         <div class="field-row">
           <label for="title">Nome Veicolo</label>
-          <input type="text" id="title" value="${cfg.title || ''}" placeholder="es. La Mia Moto" />
+          <input type="text" id="title" value="${escapeHtml(cfg.title || '')}" placeholder="es. La Mia Moto" />
         </div>
 
         <div class="field-row">
           <label for="plate">Targa</label>
-          <input type="text" id="plate" value="${cfg.plate || ''}" placeholder="es. AB123CD" />
+          <input type="text" id="plate" value="${escapeHtml(cfg.plate || '')}" placeholder="es. AB123CD" />
         </div>
 
         <div class="field-row">
@@ -2008,43 +2014,43 @@ class TracktingCardEditor extends HTMLElement {
 
         <div class="field-row">
           <label for="battery_sensor">Sensore Batteria Tracker</label>
-          <input type="text" id="battery_sensor" list="list-battery" value="${cfg.battery_sensor || ''}" placeholder="sensor.moto_batteria" />
+          <input type="text" id="battery_sensor" list="list-battery" value="${escapeHtml(cfg.battery_sensor || '')}" placeholder="sensor.moto_batteria" />
           <datalist id="list-battery"></datalist>
         </div>
 
         <div class="field-row">
           <label for="alarm_sensor">Sensore Allarme Antifurto</label>
-          <input type="text" id="alarm_sensor" list="list-alarm" value="${cfg.alarm_sensor || ''}" placeholder="binary_sensor.moto_allarme_antifurto" />
+          <input type="text" id="alarm_sensor" list="list-alarm" value="${escapeHtml(cfg.alarm_sensor || '')}" placeholder="binary_sensor.moto_allarme_antifurto" />
           <datalist id="list-alarm"></datalist>
         </div>
 
         <div class="field-row">
           <label for="armed_sensor">Sensore Protezione Inserita</label>
-          <input type="text" id="armed_sensor" list="list-armed" value="${cfg.armed_sensor || ''}" placeholder="binary_sensor.moto_protezione_inserita" />
+          <input type="text" id="armed_sensor" list="list-armed" value="${escapeHtml(cfg.armed_sensor || '')}" placeholder="binary_sensor.moto_protezione_inserita" />
           <datalist id="list-armed"></datalist>
         </div>
 
         <div class="field-row">
           <label for="beacon_battery_sensor">Sensore Batteria Tag Portachiavi</label>
-          <input type="text" id="beacon_battery_sensor" list="list-beacon" value="${cfg.beacon_battery_sensor || ''}" placeholder="binary_sensor.moto_batteria_tag_scarica" />
+          <input type="text" id="beacon_battery_sensor" list="list-beacon" value="${escapeHtml(cfg.beacon_battery_sensor || '')}" placeholder="binary_sensor.moto_batteria_tag_scarica" />
           <datalist id="list-beacon"></datalist>
         </div>
 
         <div class="field-row">
           <label for="gsm_sensor">Sensore Segnale GSM</label>
-          <input type="text" id="gsm_sensor" list="list-gsm" value="${cfg.gsm_sensor || ''}" placeholder="sensor.moto_segnale_gsm" />
+          <input type="text" id="gsm_sensor" list="list-gsm" value="${escapeHtml(cfg.gsm_sensor || '')}" placeholder="sensor.moto_segnale_gsm" />
           <datalist id="list-gsm"></datalist>
         </div>
 
         <div class="field-row">
           <label for="remaining_calls_sensor">Sensore Chiamate Rimanenti</label>
-          <input type="text" id="remaining_calls_sensor" list="list-calls" value="${cfg.remaining_calls_sensor || ''}" placeholder="sensor.moto_chiamate_rimanenti" />
+          <input type="text" id="remaining_calls_sensor" list="list-calls" value="${escapeHtml(cfg.remaining_calls_sensor || '')}" placeholder="sensor.moto_chiamate_rimanenti" />
           <datalist id="list-calls"></datalist>
         </div>
 
         <div class="field-row">
           <label for="speed_sensor">Sensore Velocità</label>
-          <input type="text" id="speed_sensor" list="list-speed" value="${cfg.speed_sensor || ''}" placeholder="sensor.moto_velocita" />
+          <input type="text" id="speed_sensor" list="list-speed" value="${escapeHtml(cfg.speed_sensor || '')}" placeholder="sensor.moto_velocita" />
           <datalist id="list-speed"></datalist>
         </div>
 
@@ -2113,12 +2119,12 @@ class TracktingCardEditor extends HTMLElement {
 
         <div class="field-row">
           <label for="map_height">Altezza Mappa (px)</label>
-          <input type="number" id="map_height" value="${cfg.map_height || 230}" min="150" max="600" />
+          <input type="number" id="map_height" value="${parseInt(cfg.map_height, 10) || 230}" min="150" max="600" />
         </div>
 
         <div class="field-row">
           <label for="zoom">Livello Zoom (1-19)</label>
-          <input type="number" id="zoom" value="${cfg.zoom || 16}" min="1" max="19" />
+          <input type="number" id="zoom" value="${parseInt(cfg.zoom, 10) || 16}" min="1" max="19" />
         </div>
 
         <!-- Section: Entità Personalizzate Aggiuntive -->
@@ -2128,7 +2134,7 @@ class TracktingCardEditor extends HTMLElement {
         </div>
         <div class="field-row">
           <label for="extra_entities_text">Entità separate da virgola (es. sensor.km_moto, lock.sella)</label>
-          <textarea id="extra_entities_text" rows="2" placeholder="sensor.chilometri, sensor.temperatura">${this._formatExtrasForText()}</textarea>
+          <textarea id="extra_entities_text" rows="2" placeholder="sensor.chilometri, sensor.temperatura">${escapeHtml(this._formatExtrasForText())}</textarea>
           <span class="help-text">Puoi aggiungere qualsiasi sensore aggiuntivo di Home Assistant nella griglia.</span>
         </div>
       </div>

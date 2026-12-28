@@ -10,6 +10,13 @@
           "scan_interval": "Intervallo di aggiornamento (secondi)",
           "base_url": "URL server backend (avanzato)"
         }
+      },
+      "reauth_confirm": {
+        "title": "Riautentica Trackting",
+        "description": "La password Trackting per {username} non è più valida. Inserisci la nuova password.",
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -18,7 +25,8 @@
       "unknown": "Si è verificato un errore imprevisto."
     },
     "abort": {
-      "already_configured": "Questo account Trackting è già configurato."
+      "already_configured": "Questo account Trackting è già configurato.",
+      "reauth_successful": "Riautenticazione completata con successo."
     }
   },
   "options": {

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import logging
-import os
+from pathlib import Path
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -28,28 +28,29 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
-    """Set up the Trackting integration and register frontend Lovelace card."""
-    # Register static path for Lovelace card
-    card_path = hass.config.path("custom_components/trackting/frontend/trackting-card.js")
-    if os.path.exists(card_path):
+    """Set up the Trackting integration and register frontend Lovelace assets."""
+    frontend_dir = Path(__file__).parent / "frontend"
+    if frontend_dir.is_dir():
         try:
             from homeassistant.components.http import StaticPathConfig
 
             await hass.http.async_register_static_paths(
                 [
                     StaticPathConfig(
-                        url_path="/trackting/trackting-card.js",
-                        path=card_path,
+                        url_path="/trackting",
+                        path=str(frontend_dir),
                         cache_headers=False,
                     )
                 ]
             )
-            _LOGGER.info("Registered static path /trackting/trackting-card.js")
+            _LOGGER.info("Registered static path /trackting -> %s", frontend_dir)
         except Exception:  # Fallback for older Home Assistant versions
             try:
-                hass.http.register_static_path("/trackting/trackting-card.js", card_path)
+                hass.http.register_static_path("/trackting", str(frontend_dir))
             except Exception as err:  # pylint: disable=broad-except
-                _LOGGER.debug("Could not register static path for trackting-card: %s", err)
+                _LOGGER.debug(
+                    "Could not register static path for trackting frontend: %s", err
+                )
 
     return True
 

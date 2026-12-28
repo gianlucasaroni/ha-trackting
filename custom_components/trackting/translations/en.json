@@ -10,6 +10,13 @@
           "scan_interval": "Update interval (seconds)",
           "base_url": "Backend server URL (advanced)"
         }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Trackting",
+        "description": "Your Trackting password for {username} is no longer valid. Please enter your new password.",
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -18,7 +25,8 @@
       "unknown": "An unexpected error occurred."
     },
     "abort": {
-      "already_configured": "This Trackting account is already configured."
+      "already_configured": "This Trackting account is already configured.",
+      "reauth_successful": "Re-authentication was successful."
     }
   },
   "options": {

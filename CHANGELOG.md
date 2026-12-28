@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] - 2026-12-28
+
+### Added
+- Re-authentication flow (`async_step_reauth` and `async_step_reauth_confirm`) in `config_flow.py` with English and Italian translations so users can update their Trackting password without removing the integration.
+- Bundled Leaflet 1.9.4 assets locally under `custom_components/trackting/frontend/leaflet/` and served them from Home Assistant's `/trackting` static path.
+- Automated unit tests for config flow password selector and re-authentication (`tests/test_config_flow.py`).
+
+### Fixed
+- Masked password input in config and reauth flows using `TextSelector` (`TextSelectorType.PASSWORD`).
+- Escaped all remaining dynamic values written into `innerHTML` in `trackting-card.js` (card title, device ID, editor dropdowns, datalists, form inputs, and textarea).
+- Removed `ignore: brands` from `.github/workflows/validate.yml` so full HACS validation runs.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added
