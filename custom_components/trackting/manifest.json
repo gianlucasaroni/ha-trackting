@@ -2,9 +2,9 @@
   "domain": "trackting",
   "name": "Trackting GPS",
   "categories": [
-    "presence.trackers",
-    "security.alarm_systems",
-    "vehicles.bikes_and_scooters"
+    "presence_location.trackers",
+    "security_safety.alarm_systems",
+    "vehicles_transport.bikes_scooters"
   ],
   "codeowners": [
     "@gianlucasaroni"
