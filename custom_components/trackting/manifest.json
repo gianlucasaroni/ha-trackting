@@ -1,6 +1,11 @@
 {
   "domain": "trackting",
   "name": "Trackting GPS",
+  "categories": [
+    "presence.trackers",
+    "security.alarm_systems",
+    "vehicles.bikes_and_scooters"
+  ],
   "codeowners": [
     "@gianlucasaroni"
   ],

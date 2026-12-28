@@ -88,10 +88,13 @@ ha-trackting/
 
 ### Metodo 1: Tramite HACS (Consigliato)
 1. Apri **HACS** in Home Assistant.
-2. Clicca sui 3 puntini in alto a destra → **Repository personalizzati**.
-3. Inserisci l'URL `https://github.com/gianlucasaroni/ha-trackting`, seleziona **Integrazione** e clicca **Aggiungi**.
-4. Cerca **Trackting GPS** e clicca **Scarica**.
-5. Riavvia Home Assistant.
+2. Cerca **Trackting GPS** e selezionalo.
+3. Clicca **Scarica**.
+4. Riavvia Home Assistant.
+
+*(Oppure usa il collegamento diretto con My Home Assistant:)*
+
+[![Apri il repository in HACS su Home Assistant.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gianlucasaroni&repository=ha-trackting&category=integration)
 
 ### Metodo 2: Installazione Manuale
 1. Copia la cartella `custom_components/trackting/` all'interno di `/config/custom_components/` del tuo Home Assistant:
