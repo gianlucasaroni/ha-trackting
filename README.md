@@ -6,12 +6,13 @@
 
 🇬🇧 **English** | [🇮🇹 Italiano](README.it.md)
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/default)
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/gianlucasaroni/ha-trackting/releases)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
+[![GitHub Release](https://img.shields.io/github/v/release/gianlucasaroni/ha-trackting?color=blue&label=release)](https://github.com/gianlucasaroni/ha-trackting/releases)
+[![Validate](https://github.com/gianlucasaroni/ha-trackting/actions/workflows/validate.yml/badge.svg)](https://github.com/gianlucasaroni/ha-trackting/actions/workflows/validate.yml)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.12%2B-brightgreen.svg)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Custom **HACS-compatible** integration for connecting **Trackting** GPS anti-theft trackers (*Trackting SMART / SAV3*, *Trackting BIKE*, *Trackting EVO*, *ONE*) directly to **Home Assistant**.
+Official **HACS Default** integration for connecting **Trackting** GPS anti-theft trackers (*Trackting SMART / SAV3*, *Trackting BIKE*, *Trackting EVO*, *ONE*) directly to **Home Assistant**.
 
 > [!NOTE]
 > **Disclaimer:** This is an independent, unofficial community integration built strictly for personal Home Assistant interoperability. It is not affiliated with, sponsored by, or endorsed by Trackting s.r.l.
