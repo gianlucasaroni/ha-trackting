@@ -7,7 +7,7 @@
 🇬🇧 **English** | [🇮🇹 Italiano](README.it.md)
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
-[![Active Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.trackting.total&label=active%20installs&color=41BDF5)](https://analytics.home-assistant.io/custom_integrations)
+[![Active Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.trackting.total&label=active%20installs&color=41BDF5)](https://analytics.home-assistant.io/custom_integrations.json)
 [![GitHub Release](https://img.shields.io/github/v/release/gianlucasaroni/ha-trackting?color=blue&label=release)](https://github.com/gianlucasaroni/ha-trackting/releases)
 [![Validate](https://github.com/gianlucasaroni/ha-trackting/actions/workflows/validate.yml/badge.svg)](https://github.com/gianlucasaroni/ha-trackting/actions/workflows/validate.yml)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.12%2B-brightgreen.svg)](https://www.home-assistant.io)
